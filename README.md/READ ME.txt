@@ -1,0 +1,48 @@
+# NASA C-MAPSS RUL Prediction Project
+
+NASA C-MAPSS turbofan engine degradation datasetを用いて、Remaining Useful Life（RUL）予測および予兆保全の分析を行うプロジェクトです。
+
+## Overview
+
+本プロジェクトでは、航空機エンジンのセンサーデータを用いて、故障までの残存寿命（RUL）を予測します。
+
+主な内容は以下です。
+
+- センサーデータの前処理
+- 定常センサの除外
+- 移動平均特徴量の作成
+- 差分特徴量の作成
+- rolling standard deviation特徴量の追加
+- RandomForestRegressorによるRUL予測
+- RMSE / MAEによる評価
+
+## Result
+
+| Version | Features | Model | RMSE | MAE |
+|---|---|---|---:|---:|
+| baseline | raw features | RandomForest | 41.52 | 29.69 |
+| improvement_1 | constant sensors removed | RandomForest | 41.44 | 29.63 |
+| improvement_2 | moving average | RandomForest | 36.18 | 25.01 |
+| improvement_3 | diff features | RandomForest | 36.84 | 25.60 |
+| improvement_4 | moving average diff | RandomForest | 36.59 | 25.39 |
+| improvement_5 | rolling std | RandomForest | 34.23 | 23.62 |
+
+## Tech Stack
+
+- Python
+- pandas
+- NumPy
+- scikit-learn
+- matplotlib
+- Jupyter Notebook
+
+## Dataset
+
+NASA C-MAPSS Turbofan Engine Degradation Simulation Dataset
+
+データ本体はGitHubには含めていません。  
+`data/` ディレクトリに配置して実行します。
+
+## Purpose
+
+製造装置・センサーデータ分析・予兆保全への応用を想定し、時系列データから異常兆候を捉える実践的な分析力を示すことを目的としています。

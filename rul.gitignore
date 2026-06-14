@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/
+*.csv
+*.txt
+*.zip
+*.pkl
+*.joblib
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kaggle / secrets
+kaggle.json
